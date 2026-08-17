@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-export function create({req, res}) {
+export function create({req, res , database}) {
     const { equipament, description, user_name } = req.body;
 
     const ticket = {
@@ -13,5 +13,8 @@ export function create({req, res}) {
         
     };
 
-    return res.end(JSON.stringify(ticket));
+
+    database.insert("tickets", ticket);
+
+    return res.writeHead(201).end(JSON.stringify(ticket));
 }
